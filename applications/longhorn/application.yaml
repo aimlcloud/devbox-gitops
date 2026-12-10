@@ -1,0 +1,38 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+
+metadata:
+  name: longhorn
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+
+spec:
+  project: default
+
+  sources:
+    # Official Longhorn Helm chart
+    - repoURL: https://charts.longhorn.io
+      chart: longhorn
+      targetRevision: 1.12.2
+      helm:
+        releaseName: longhorn
+        valueFiles:
+          - $values/applications/longhorn/values.yaml
+
+    # GitOps repository
+    - repoURL: http://git.int.devbox/platform/devbox-gitops.git
+      targetRevision: main
+      ref: values
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: longhorn-system
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+
+    syncOptions:
+      - CreateNamespace=true

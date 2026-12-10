@@ -1,0 +1,50 @@
+# Longhorn 1.12.2 - DevBox testing environment
+
+global:
+  tolerations:
+    - key: node-role
+      operator: Equal
+      value: platform
+      effect: NoSchedule
+
+defaultSettings:
+  # Dedicated filesystem mounted on each VM
+  defaultDataPath: /var/lib/longhorn/
+
+  # Create a default disk when each node joins
+  createDefaultDiskLabeledNodes: false
+
+  # Three replicas across platform, desktop and workload nodes
+  defaultReplicaCount: 3
+
+  # Keep at least 25% disk capacity available
+  storageMinimalAvailablePercentage: 25
+
+  # Allow system-managed Longhorn components on master
+  taintToleration: "node-role=platform:NoSchedule"
+
+persistence:
+  defaultClass: true
+  defaultClassReplicaCount: 3
+
+longhornManager:
+  tolerations:
+    - key: node-role
+      operator: Equal
+      value: platform
+      effect: NoSchedule
+
+longhornDriver:
+  tolerations:
+    - key: node-role
+      operator: Equal
+      value: platform
+      effect: NoSchedule
+
+longhornUI:
+  replicas: 1
+  tolerations:
+    - key: node-role
+      operator: Equal
+      value: platform
+      effect: NoSchedule

@@ -505,7 +505,7 @@ server:
     mountPath: /data
     ## Prometheus server data Persistent Volume size
     ##
-    size: 8Gi
+    size: 2Gi
     ## Prometheus server data Persistent Volume Storage Class
     ## If defined, storageClassName: <storageClass>
     ## If set to "-", storageClassName: "", which disables dynamic provisioning
@@ -1133,10 +1133,11 @@ alertmanager:
     # storageClass: "-"
     accessModes:
       - ReadWriteOnce
-    size: 2Gi
+    size: 1Gi
     ## Configure emptyDir volume
     ##
     emptyDir: {}
+    storageClass: longhorn
   podSecurityContext:
     runAsUser: 65534
     runAsNonRoot: true
