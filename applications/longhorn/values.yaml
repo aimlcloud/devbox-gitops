@@ -12,14 +12,14 @@ defaultSettings:
   # Create a default disk when each node joins
   createDefaultDiskLabeledNodes: false
   # Three replicas across platform, desktop and workload nodes
-  defaultReplicaCount: 3
+  defaultReplicaCount: 2
   # Keep at least 25% disk capacity available
   storageMinimalAvailablePercentage: 25
   # Allow system-managed Longhorn components on master
   taintToleration: "node-role=platform:NoSchedule"
 persistence:
   defaultClass: true
-  defaultClassReplicaCount: 3
+  defaultClassReplicaCount: 2
 longhornManager:
   tolerations:
     - key: node-role
