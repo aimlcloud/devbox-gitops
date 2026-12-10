@@ -21,7 +21,7 @@ spec:
           - $values/applications/longhorn/values.yaml
 
     # GitOps repository
-    - repoURL: http://git.int.devbox/platform/devbox-gitops.git
+    - repoURL: https://github.com/aimlcloud/devbox-gitops.git
       targetRevision: main
       ref: values
 

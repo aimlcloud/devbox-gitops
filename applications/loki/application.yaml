@@ -22,7 +22,7 @@ spec:
           - $values/applications/loki/values.yaml
 
     # GitOps repository containing values.yaml
-    - repoURL: http://git.int.devbox/platform/devbox-gitops.git
+    - repoURL: https://github.com/aimlcloud/devbox-gitops.git
       targetRevision: main
       ref: values
 
