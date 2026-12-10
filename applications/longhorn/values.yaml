@@ -41,3 +41,7 @@ longhornUI:
       effect: NoSchedule
 preUpgradeChecker:
   jobEnabled: false
+service:
+  ui:
+    type: NodePort
+    nodePort: 30090
