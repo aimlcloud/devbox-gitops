@@ -1,0 +1,39 @@
+
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+
+metadata:
+  name: grafana
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "2"
+
+spec:
+  project: default
+
+  sources:
+    # Grafana Helm chart
+    - repoURL: https://grafana-community.github.io/helm-charts
+      chart: grafana
+      targetRevision: 14.7.0
+      helm:
+        releaseName: grafana
+        valueFiles:
+          - $values/applications/grafana/values.yaml
+
+    # GitOps repository containing values.yaml
+    - repoURL: http://git.int.devbox/platform/devbox-gitops.git
+      targetRevision: main
+      ref: values
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: monitoring
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+

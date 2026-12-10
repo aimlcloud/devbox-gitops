@@ -1,0 +1,120 @@
+
+# ==========================================================
+# Gitea - DevBox Infrastructure
+# Helm Chart: gitea
+# Chart Version: 12.7.0
+# Namespace: gitea
+# ==========================================================
+
+replicaCount: 1
+
+# ----------------------------------------------------------
+# Scheduling - RKE2 Platform Node
+# ----------------------------------------------------------
+deployment:
+  nodeSelector:
+    node-role: platform
+
+  tolerations:
+    - key: "node-role"
+      operator: "Equal"
+      value: "platform"
+      effect: "NoSchedule"
+
+# ----------------------------------------------------------
+# Gitea Application Configuration
+# ----------------------------------------------------------
+gitea:
+  config:
+    server:
+      DOMAIN: git.int.devbox
+      ROOT_URL: http://git.int.devbox/
+      SSH_DOMAIN: git.int.devbox
+      SSH_PORT: 2222
+      HTTP_PORT: 3000
+
+    database:
+      DB_TYPE: postgres
+      HOST: postgresql.postgresql.svc.cluster.local:5432
+      NAME: gitea
+      USER: gitea
+      SSL_MODE: disable
+
+    repository:
+      DEFAULT_BRANCH: main
+
+    service:
+      DISABLE_REGISTRATION: true
+
+    packages:
+      ENABLED: true
+
+  # Database password comes from Kubernetes Secret
+  additionalConfigFromEnvs:
+    - name: GITEA__DATABASE__PASSWD
+      valueFrom:
+        secretKeyRef:
+          name: gitea-db
+          key: password
+
+# ----------------------------------------------------------
+# PostgreSQL - External Database
+# ----------------------------------------------------------
+postgresql:
+  enabled: true
+
+postgresql-ha:
+  enabled: false
+
+# ----------------------------------------------------------
+# Valkey - Internal Cache / Queue Dependency
+# ----------------------------------------------------------
+valkey-cluster:
+  enabled: false
+
+valkey:
+  enabled: true
+
+# ----------------------------------------------------------
+# Persistent Storage - Longhorn
+# ----------------------------------------------------------
+persistence:
+  enabled: true
+  create: true
+  mount: true
+  size: 20Gi
+  storageClass: longhorn
+  accessModes:
+    - ReadWriteOnce
+
+# ----------------------------------------------------------
+# HTTP Service
+# ----------------------------------------------------------
+service:
+  http:
+    type: NodePort
+    port: 3000
+    nodePort: 30080
+
+  ssh:
+    type:  NodePort
+    port: 22
+    nodePort: 30022
+# ----------------------------------------------------------
+# Ingress - Disabled
+# Access through Edge VM Nginx
+# ----------------------------------------------------------
+ingress:
+  enabled: false
+
+# ----------------------------------------------------------
+# Resources
+# ----------------------------------------------------------
+resources:
+  requests:
+    cpu: 250m
+    memory: 512Mi
+  limits:
+    cpu: "2"
+    memory: 2Gi
+

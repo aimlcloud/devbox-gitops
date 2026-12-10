@@ -1,0 +1,12 @@
+
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: monitoring
+  labels:
+    app.kubernetes.io/part-of: devbox-platform
+    app.kubernetes.io/managed-by: argocd
+  annotations:
+    description: "Namespace for Prometheus monitoring components"
+    owner: "Platform Engineering Team"
+

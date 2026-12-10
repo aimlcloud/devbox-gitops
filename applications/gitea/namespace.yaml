@@ -1,0 +1,19 @@
+
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: gitea
+
+  labels:
+    app.kubernetes.io/name: gitea
+    app.kubernetes.io/part-of: devbox-platform
+    app.kubernetes.io/managed-by: argocd
+    environment: development
+
+  annotations:
+    description: "Gitea Git server and integrated container registry for the DevBox development platform."
+    owner: "Platform Engineering Team"
+    contact: "platform-admin@example.com"
+    purpose: "Git repository management and OCI container registry"
+    documentation: "DevBox Platform Infrastructure"
+
