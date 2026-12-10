@@ -1,26 +1,20 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
-
 metadata:
   name: devbox-bootstrap
   namespace: argocd
-
 spec:
   project: default
-
   source:
     repoURL: https://github.com/aimlcloud/devbox-gitops.git
     targetRevision: main
     path: applications
-
     directory:
       recurse: true
-      include: '**/application.yaml'
-
+      include: 'longhorn/application.yaml'
   destination:
     server: https://kubernetes.default.svc
     namespace: argocd
-
   syncPolicy:
     automated:
       selfHeal: true
