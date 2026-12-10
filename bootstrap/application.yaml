@@ -11,7 +11,7 @@ spec:
     path: applications
     directory:
       recurse: true
-      include: 'longhorn/application.yaml'
+      include: '{longhorn,gitea}/application.yaml'
   destination:
     server: https://kubernetes.default.svc
     namespace: argocd
