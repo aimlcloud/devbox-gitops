@@ -293,15 +293,6 @@ resources: {}
 ##
 ## @param schedulerName Use an alternate scheduler, e.g. "stork"
 schedulerName: ""
-## @param nodeSelector NodeSelector for the deployment
-nodeSelector:
-  node-role: platform
-## @param tolerations Tolerations for the deployment
-tolerations:
-  - key: node-role
-    operator: Equal
-    value: platform
-    effect: NoSchedule
 ## @param affinity Affinity for the deployment
 affinity: {}
 ## @param topologySpreadConstraints TopologySpreadConstraints for the deployment
@@ -723,13 +714,6 @@ valkey:
       enabled: true
       storageClass: "longhorn"
       size: 1Gi
-    nodeSelector:
-      node-role: platform
-    tolerations:
-      - key: node-role
-        operator: Equal
-        value: platform
-        effect: NoSchedule
   replica:
     ## @param valkey.replica.persistence.enabled Enable persistence on Valkey replicas nodes using Persistent Volume Claims.
     ## @param valkey.replica.persistence.storageClass Persistent Volume storage class.
@@ -832,13 +816,6 @@ postgresql:
       enabled: true
       storageClass: "longhorn"
       size: 3Gi
-    nodeSelector:
-      node-role: platform
-    tolerations:
-      - key: node-role
-        operator: Equal
-        value: platform
-        effect: NoSchedule
   readReplicas:
     ## @param postgresql.readReplicas.persistence.enabled Enable PostgreSQL read only data persistence using PVC.
     ## @param postgresql.readReplicas.persistence.storageClass Persistent Volume storage class.
