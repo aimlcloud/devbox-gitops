@@ -2303,16 +2303,6 @@ singleBinary:
   topologySpreadConstraints: []
   # @schema additionalProperties:true
   dnsConfig: {}
-  # @schema additionalProperties:true
-  # -- Node selector for single binary pods
-  nodeSelector:
-    node-role: platform
-  # -- Tolerations for single binary pods
-  tolerations:
-    - key: node-role
-      operator: Equal
-      value: platform
-      effect: NoSchedule
   # -- The default is to deploy all pods in parallel.
   podManagementPolicy: "Parallel"
   persistence:
