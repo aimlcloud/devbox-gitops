@@ -427,24 +427,6 @@ server:
   #     hostnames:
   #       - "example.com"
 
-  ## Node tolerations for server scheduling to nodes with taints
-  ## Ref: https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/
-  ##
-  tolerations:
-    - key: node-role
-      operator: Equal
-      value: platform
-      effect: NoSchedule
-  # - key: "key"
-  #   operator: "Equal|Exists"
-  #   value: "value"
-  #   effect: "NoSchedule|PreferNoSchedule|NoExecute(1.6 only)"
-
-  ## Node labels for Prometheus server pod assignment
-  ## Ref: https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/
-  ##
-  nodeSelector:
-    node-role: platform
   ## Pod affinity
   ##
   affinity: {}
@@ -1143,13 +1125,6 @@ alertmanager:
     runAsNonRoot: true
     runAsGroup: 65534
     fsGroup: 65534
-  nodeSelector:
-    node-role: platform
-  tolerations:
-    - key: node-role
-      operator: Equal
-      value: platform
-      effect: NoSchedule
 ## kube-state-metrics sub-chart configurable values
 ## Please see https://github.com/prometheus-community/helm-charts/tree/main/charts/kube-state-metrics
 ##
@@ -1157,13 +1132,6 @@ kube-state-metrics:
   ## If false, kube-state-metrics sub-chart will not be installed
   ##
   enabled: true
-  nodeSelector:
-    node-role: platform
-  tolerations:
-    - key: node-role
-      operator: Equal
-      value: platform
-      effect: NoSchedule
 ## prometheus-node-exporter sub-chart configurable values
 ## Please see https://github.com/prometheus-community/helm-charts/tree/main/charts/prometheus-node-exporter
 ##
@@ -1171,11 +1139,6 @@ prometheus-node-exporter:
   ## If false, node-exporter will not be installed
   ##
   enabled: true
-  tolerations:
-    - key: node-role
-      operator: Equal
-      value: platform
-      effect: NoSchedule
 ## prometheus-pushgateway sub-chart configurable values
 ## Please see https://github.com/prometheus-community/helm-charts/tree/main/charts/prometheus-pushgateway
 ##
